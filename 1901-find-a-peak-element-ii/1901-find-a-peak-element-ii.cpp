@@ -1,31 +1,41 @@
 class Solution {
 public:
-    int maxEle(vector<vector<int>>& mat, int n, int m, int col) {
-        int ans = INT_MIN, index = 0;
-        for (int i = 0; i < n; i++) {
-            if (mat[i][col] > ans) {
-                ans = mat[i][col];
-                index = i;
+    int maxEle(vector<vector<int>>& arr,int col){
+        int n=arr.size();
+        int maxValue=-1;
+        int index=-1;
+        for(int i=0;i<n;i++){
+            if(arr[i][col]>maxValue){
+                maxValue=arr[i][col];
+                index=i;
             }
         }
         return index;
     }
-    vector<int> findPeakGrid(vector<vector<int>>& mat) {
-        int n = mat.size(), m = mat[0].size();
-        int low = 0, high = m - 1;
-        while (low <= high) {
-            int mid = (low + high) / 2;
-            int row = maxEle(mat, n, m, mid);
-            int left = mid - 1 >= 0 ? mat[row][mid - 1] : -1;
-            int right = mid + 1 < m ? mat[row][mid + 1] : -1;
+    vector<int> findPeakGrid(vector<vector<int>>& arr) {
+        int n=arr.size();
+        int m=arr[0].size();
 
-            if (mat[row][mid] > left && mat[row][mid] > right)
-                return {row, mid};
-            else if (mat[row][mid] < left)
-                high = mid - 1;
-            else
-                low = mid + 1;
+        int low=0;
+        int high=m-1;
+
+        while(low<=high){
+            int mid=(low+high)/2;
+
+            int row=maxEle(arr,mid);
+
+            int left=mid-1 >=0 ? arr[row][mid-1] : INT_MIN;
+            int right=mid+1 < m ? arr[row][mid+1] : INT_MIN;
+
+            if(arr[row][mid] > left && arr[row][mid]>right){
+                return {row,mid};
+            }
+            else if(left > arr[row][mid]){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
         }
-        return {-1, -1};
+        return {-1,-1};
     }
 };
