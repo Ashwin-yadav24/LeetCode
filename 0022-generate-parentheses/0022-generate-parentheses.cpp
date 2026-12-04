@@ -1,26 +1,21 @@
 class Solution {
-private:
-    vector<string> sol;
-    void backtrack(string &temp, int open, int close) {
-        if(open == 0 && close == 0){
-            sol.push_back(temp);
+    void backtrack(int open,int close,int n,string s,vector<string>&ans){
+        if(open == close && (open + close)==2*n){
+            ans.push_back(s);
             return;
         }
-        if(open > 0){
-            temp.push_back('(');
-            backtrack(temp, open - 1, close);
-            temp.pop_back();
+        if(open <n){
+            backtrack(open+1,close,n,s + '(',ans);
         }
-        if(close > open){
-            temp.push_back(')');
-            backtrack(temp, open, close - 1);
-            temp.pop_back();
+        if(close<open){
+            backtrack(open,close+1,n,s + ')',ans);
         }
     }
 public:
     vector<string> generateParenthesis(int n) {
-        string str = "";
-        backtrack(str, n, n);
-        return sol;
+        vector<string>ans;
+        backtrack(0,0,n,"",ans);
+        return ans;
+
     }
 };
