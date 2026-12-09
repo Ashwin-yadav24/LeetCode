@@ -16,6 +16,5 @@ public:
         vector<string>ans;
         backtrack(0,0,n,"",ans);
         return ans;
-
     }
 };
