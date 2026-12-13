@@ -1,48 +1,46 @@
 class Solution {
-public:
-    bool canPartition(vector<int>& arr, long long maxSum,
-                      long long maxPartitions) {
-        long long partitions = 1;
-        long long curSum = 0;
-        for (int a : arr) {
-            if (a > maxSum) {
-                return false;
+private:
+    int countSubarrays(vector<int>& a, int maxSum) {
+        int n = a.size();
+        int subarrays = 1;
+        int currentSum = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (currentSum + a[i] <= maxSum) {
+                currentSum += a[i];
             }
-            if (a + curSum <= maxSum) {
-                curSum += a;
-            } else {
-                partitions++;
-                curSum = a;
-                if (partitions > maxPartitions) {
-                    return false;
-                }
-            }
-        }
-        return partitions <= maxPartitions;
-    }
-    int splitArray(vector<int>& nums, int k) {
-        long long totalSum = 0, maxEl = 0;
-        for (long long num : nums) {
-            maxEl = max(maxEl, num);
-            totalSum += num;
-        }
-        // long long l = maxEl, r = totalSum;
-        long long l = maxEl - 1, r = totalSum;
-        // while (l <= r) {
-        while (l + 1 < r) {
-            long long mid = l + (r - l) / 2;
-            // Try smaller sum
-            if (canPartition(nums, mid, k)) {
-                // r = mid - 1;
-                r = mid;
-            }
-            // Try larger sum
             else {
-                // l = mid + 1;
-                l = mid;
+                subarrays++;
+                currentSum = a[i];
             }
         }
-        // return l;
-        return r;
+
+        return subarrays;
+    }
+
+public:
+   int splitArray(vector<int>& a, int k) {
+
+        int n = a.size();
+
+        int low = *max_element(a.begin(), a.end());
+
+        int high = accumulate(a.begin(), a.end(), 0);
+
+        while (low <= high) {
+
+            int mid = low + (high - low) / 2;
+
+            int subarrays = countSubarrays(a, mid);
+
+            if (subarrays > k) {
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+
+        return low;
     }
 };
